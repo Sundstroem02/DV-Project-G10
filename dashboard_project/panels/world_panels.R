@@ -174,34 +174,4 @@ register_plot_panel(
   }
 )
 
-# ---- Top 15 (world) / Ranking (region) ----
-register_plot_panel(
-  id = "top15", title = c(world = "Top 15", region = "Ranking"),
-  scope = c("world", "region"), order = c(world = 4, region = 2),
-  height = "460px",
-  render = function(ctx) {
-    d <- ctx$context() |>
-      filter(!is.na(value)) |>
-      slice_max(value, n = 15, with_ties = FALSE) |>
-      arrange(value)
-    validate(need(nrow(d) > 0, "No data for this selection."))
-
-    plot_ly(x = d$value, y = factor(d$country, levels = d$country),
-            type = "bar", orientation = "h", marker = list(color = col_bar),
-            text = prettyNum(round(d$value, 1), big.mark = ","),
-            textposition = "outside", cliponaxis = FALSE, hoverinfo = "x+y") |>
-      layout(xaxis = list(title = ind_label(ctx$ind())), yaxis = list(title = "")) |>
-      style_plot() |>
-      layout(margin = list(l = 55, r = 70, t = 20, b = 45))
-  },
-  note = function(ctx) {
-    graph_note(
-      what = paste0("The 15 countries with the highest value of the selected indicator (",
-                    ind_label(ctx$ind()), ") in ", ctx$year(), ", for the countries in view."),
-      how  = "Longest bar = highest value; the number at the end of each bar is the exact value.",
-      look = "Countries with missing data for this indicator are not ranked, so check the coverage line under the map before drawing conclusions."
-    )
-  }
-)
-
 # ---- add more world graphs below ----

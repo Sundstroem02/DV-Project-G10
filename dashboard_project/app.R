@@ -262,7 +262,10 @@ server <- function(input, output, session) {
     plot_ly(d, type = "choropleth", source = "map",
             locations = ~country_code, z = ~value, key = ~country_code,
             text = ~hover, hoverinfo = "text",
-            zmin = rng[1], zmax = rng[2], colorscale = "Viridis",
+            zmin = rng[1], zmax = rng[2],
+            colorscale = list(c(0, "#efedf5"),
+                              c(0.5, "#bcbddc"),
+                              c(1, "#756bb1")),
             marker = list(line = list(color = "white", width = 0.4)),
             colorbar = list(title = ind_label(input$ind), len = 0.8, thickness = 14)) |>
       layout(geo = geo) |>
