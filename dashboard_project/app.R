@@ -240,7 +240,8 @@ server <- function(input, output, session) {
   output$map <- renderPlotly({
     d <- map_data()
     validate(need(nrow(d) > 0, "No data for this selection."))
-    rng <- range(year_data()$value, na.rm = TRUE)    # fixed colour scale across zoom levels
+    # the range of the indicator, for the color scale
+    rng <- range(health[[input$ind]], na.rm = TRUE)
     if (!all(is.finite(rng))) rng <- c(0, 1)
 
     # build hover text for each country
