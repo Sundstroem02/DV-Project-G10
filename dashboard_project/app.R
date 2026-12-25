@@ -240,7 +240,8 @@ server <- function(input, output, session) {
   output$map <- renderPlotly({
     d <- map_data()
     validate(need(nrow(d) > 0, "No data for this selection."))
-    rng <- range(year_data()$value, na.rm = TRUE)    # fixed colour scale across zoom levels
+    # the range of the indicator, for the color scale
+    rng <- range(health[[input$ind]], na.rm = TRUE)
     if (!all(is.finite(rng))) rng <- c(0, 1)
 
     # build hover text for each country
@@ -262,7 +263,10 @@ server <- function(input, output, session) {
     plot_ly(d, type = "choropleth", source = "map",
             locations = ~country_code, z = ~value, key = ~country_code,
             text = ~hover, hoverinfo = "text",
-            zmin = rng[1], zmax = rng[2], colorscale = "Viridis",
+            zmin = rng[1], zmax = rng[2],
+            colorscale = list(c(0, "#efedf5"),
+                              c(0.5, "#bcbddc"),
+                              c(1, "#756bb1")),
             marker = list(line = list(color = "white", width = 0.4)),
             colorbar = list(title = ind_label(input$ind), len = 0.8, thickness = 14)) |>
       layout(geo = geo) |>
