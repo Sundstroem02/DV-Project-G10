@@ -7,10 +7,8 @@
 #   file into panels/.
 # ============================================================
 
-library(shiny)
-library(plotly)
-library(bslib)
-library(tidyverse)
+library(shiny); library(bslib); library(plotly)
+library(dplyr); library(tidyr); library(readr); library(tibble)
 
 # ---------------- DATA + SAFETY CHECKS ----------------
 data_file <- "data/health_clean.csv"

@@ -37,7 +37,7 @@ change_series <- function(d, ind) {
 add_change_bars <- function(p, m, s, show_legend = TRUE) {
   add_bars(p, x = s$year, y = s$pct, name = ind_label(m), legendgroup = m,
            showlegend = show_legend, marker = list(color = col_for(m)),
-           text = paste0("<b>", ind_label(m), "</b> (", s$year, ")",
+           hovertext = paste0("<b>", ind_label(m), "</b> (", s$year, ")",
                          "<br>Change since ", s$base_year, ": ", sprintf("%+.1f%%", s$pct),
                          "<br>Value: ", prettyNum(round(s$v, 2), big.mark = ",")),
            hoverinfo = "text")
