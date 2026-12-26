@@ -158,6 +158,17 @@ server <- function(input, output, session) {
     }
   })
 
+  observeEvent(rv$region, {
+    cs <- if (nzchar(rv$region)) {
+      sort(names(region_of)[region_of == rv$region])
+    } else {
+      countries
+    }
+    updateSelectInput(session, "country",
+                      choices  = c("(none)" = "", setNames(cs, cs)),
+                      selected = isolate(rv$country))
+  }, ignoreInit = TRUE)
+
   output$scope_label <- renderText({
     switch(scope(),
       world   = "World",
