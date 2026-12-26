@@ -1,1 +1,0 @@
-manual.pdf go here.

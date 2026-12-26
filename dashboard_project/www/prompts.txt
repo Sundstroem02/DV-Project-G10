@@ -1,0 +1,59 @@
+PROMPT 1:
+Create a clean, professional data-visualization graphic (16:9, white background)
+that answers this question: "How did health spending per person and life
+expectancy change in each world region between 2000 and 2022?"
+
+DATA: use ONLY the numbers below. Do not invent, estimate, round or add any
+other numbers. One row per region and year; spending is in current US dollars
+per person, life expectancy is in years. Values are population-weighted
+regional averages.
+
+region,year,spending_usd,life_expectancy,n_countries                                                                           
+Central Asia,2000,37.3,65,5
+Central Asia,2023,280.3,72.6,5
+East Asia & Pacific,2000,239.8,71.7,28
+East Asia & Pacific,2023,881.3,76.6,29
+Europe & Caucasus,2000,996.8,73.7,45
+Europe & Caucasus,2023,3238.8,79.2,46
+Latin America & Caribbean,2000,282.2,70.8,32
+Latin America & Caribbean,2023,816.2,75.6,32
+"Middle East, North Africa, Afghanistan & Pakistan",2000,100.1,66.8,21
+"Middle East, North Africa, Afghanistan & Pakistan",2023,311,72.1,23
+North America,2000,4297.4,76.9,2
+North America,2023,12698.7,78.7,2
+South Asia,2000,17.6,62.8,6
+South Asia,2023,82.5,72.3,6
+Sub-Saharan Africa,2000,32.4,51.8,45
+Sub-Saharan Africa,2023,79.4,62.6,48
+
+DESIGN
+- Two panels side by side that share the same list of regions (one row per
+  region), sorted by life expectancy in 2022 from highest to lowest.
+- Left panel: a dumbbell chart of life expectancy. For each region, one dot for
+  2000 and one dot for 2022, joined by a line. Dot positions must be
+  proportional to the values. Axis label: "Life expectancy (years)".
+- Right panel: horizontal bars of health spending per person for 2000 (light)
+  and 2022 (dark) for each region. Bar lengths must be proportional to the
+  values. Axis label: "Health spending per person (US$, current prices)".
+- Print the exact value next to every dot and bar.
+- Colours (colour-blind safe): 2000 = blue #0072B2, 2022 = vermillion #D55E00,
+  text and axes dark grey #333333. Add a small legend for 2000 and 2022.
+- Plain sans-serif font, thin gridlines, no 3D, no gradients, no icons, no
+  decorative images.
+- Title: "Health spending and life expectancy by region, 2000 vs. 2022".
+- Footnote: "Source: World Bank Indicators API (via Kaggle). Population-weighted
+  averages of countries with data; spending in current US$."
+
+AFTER the image, list every number you drew next to its region and year, so I
+can check it against my data.
+
+PROMPT 2:
+Revise the graphic. Keep all numbers exactly as in the table. Changes:
+(1)fix year from 2022 to 2023 (2) show every value with one decimal; 
+panels; (3) replace the subtitle with "Regional population-weighted averages";
+(4) in the right panel, draw dots on a logarithmic axis (like the left panel)
+instead of bars, so small regions stay readable, and label the axis "(log scale)".
+After the image, list every number you drew so I can check it.
+
+PROMPT 3:
+change the right panel to be a barchart instead of dumbell graph
