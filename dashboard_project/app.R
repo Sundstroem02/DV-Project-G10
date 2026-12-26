@@ -88,7 +88,7 @@ ui <- page_sidebar(
     actionButton("back", "\u2190 Back one level", class = "btn-outline-primary w-100", 
                  style = "color: black; font-weight: bold;"),
     hr(),
-    uiOutput("manual_ui")
+    uiOutput("document_downloads")
   ),
 
   # KPI (key performance indicator) cards
@@ -296,18 +296,38 @@ server <- function(input, output, session) {
     select_country(ctry)
   })
 
-  # download button for the manual (if it exists in www/)
-  output$manual_ui <- renderUI({
+  # download buttons for PDFs (when they exist in www/)
+  output$document_downloads <- renderUI({
+    buttons <- list()
+
     if (file.exists("www/manual.pdf")) {
-      downloadButton("manual", "Download manual (PDF)", class = "btn-primary w-100")
+      buttons <- c(buttons, list(downloadButton(
+        "manual", "Download manual (PDF)", class = "btn-primary w-100"
+      ), tags$div(class = "mb-2")))
+    }
+
+    if (file.exists("www/report.pdf")) {
+      buttons <- c(buttons, list(downloadButton(
+        "report", "Download report (PDF)", class = "btn-primary w-100"
+      )))
+    }
+
+    if (length(buttons) == 0) {
+      tags$small(class = "text-muted",
+                 "TODO: add manual.pdf and/or report.pdf to www/ to enable download buttons")
     } else {
-      tags$small(class = "text-muted", "TODO: add manual.pdf to www/ to enable the download button")
+      tagList(buttons)
     }
   })
 
   output$manual <- downloadHandler(
-    filename = "dashboard_manual.pdf",
+    filename = "dashboard_manual_group10.pdf",
     content  = function(file) file.copy("www/manual.pdf", file)
+  )
+
+  output$report <- downloadHandler(
+    filename = "report-group10.pdf",
+    content  = function(file) file.copy("www/report.pdf", file)
   )
 }
 
